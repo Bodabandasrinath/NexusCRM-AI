@@ -1,0 +1,46 @@
+# Web & API Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+slowapi==0.1.9
+
+# Database & Migrations
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+
+# Authentication & Security
+pyjwt==2.10.1
+passlib[bcrypt]==1.7.4
+bcrypt==4.2.1
+email-validator==2.2.0
+
+# Data Science & Visualization
+pandas==2.2.3
+numpy==2.1.3
+scipy==1.14.1
+matplotlib==3.9.3
+seaborn==0.13.2
+plotly==5.24.1
+
+# Machine Learning & Forecasting
+scikit-learn==1.6.0
+xgboost==2.1.3
+statsmodels==0.14.4
+joblib==1.4.2
+
+# Generative AI, NLP & Vector Database
+langchain==0.3.13
+langchain-community==0.3.13
+langchain-openai==0.2.14
+chromadb==0.5.23
+sentence-transformers==3.3.1
+transformers==4.47.1
+
+# Testing & Quality
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1
+faker==33.1.0

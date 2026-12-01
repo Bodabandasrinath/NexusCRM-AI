@@ -1,0 +1,10 @@
+{
+  "is_synthetic_demonstration_data":true,
+  "customers":250,
+  "leads":375,
+  "deals":200,
+  "activities":750,
+  "tickets":300,
+  "transactions":500,
+  "feedback":250
+}
