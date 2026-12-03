@@ -4,6 +4,26 @@ import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/services/api";
 import { Card, ErrorBanner } from "@/components/ui";
 
+function extractAuthError(err: any): string {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === "string" && detail.trim()) {
+    return detail;
+  }
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .map((item) => (typeof item?.msg === "string" ? item.msg : null))
+      .filter(Boolean);
+    if (messages.length > 0) {
+      return messages.join(" ");
+    }
+  }
+  const status = err?.response?.status;
+  if (!err?.response || (typeof status === "number" && status >= 500)) {
+    return "Unable to reach the backend API server. Please confirm the backend is running.";
+  }
+  return "Authentication request failed.";
+}
+
 export function LoginPage() {
   const { login, register } = useAuth();
   const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
@@ -41,7 +61,7 @@ export function LoginPage() {
         setResetToken("");
       }
     } catch (err: any) {
-      setError(err?.response?.data?.detail || "Authentication request failed.");
+      setError(extractAuthError(err));
     } finally {
       setSubmitting(false);
     }
